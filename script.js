@@ -1,4 +1,4 @@
-// 1. TYPING ANIMATION (PREVENTS VERTICAL LAYOUT JUMPING)
+// 1. TYPING ANIMATION ENGINE (PREVENTS VERTICAL LAYOUT JUMPING)
 const words = ["E-Commerce Brands.", "Advanced Web Apps.", "Local Businesses.", "Custom Dashboards."];
 let i = 0;
 let timer;
@@ -43,10 +43,10 @@ function deletingEffect() {
     loopDeleting();
 }
 
-// Preference Engine Theme (Default Appearance is Dark Mode fallback)
+// STABILIZED ENFORCED THEME CHECKER
 function applySavedTheme() {
     const user = JSON.parse(localStorage.getItem('user'));
-    let targetTheme = 'dark'; 
+    let targetTheme = 'dark'; // Strictly defaults to dark mode for unauthenticated visits
     
     if (user && user.isLoggedIn && user.theme) {
         targetTheme = user.theme;
@@ -54,17 +54,18 @@ function applySavedTheme() {
     document.documentElement.setAttribute('data-theme', targetTheme);
 }
 
+// Fire check instantly to block light-mode layout flashing
 applySavedTheme();
 
 document.addEventListener("DOMContentLoaded", () => {
     typingEffect();
 
-    // --- CLIENT SPA APP ROUTER SYSTEM ---
+    // --- CLIENT SPA APP ROUTER MODULE ---
     function navigateToSection(targetId) {
         const subDropdown = document.getElementById('avatar-sub-dropdown');
         if (subDropdown) subDropdown.classList.remove('show');
 
-        // Close down active view screen frames
+        // Close out view screens
         const views = document.querySelectorAll('.spa-view');
         views.forEach(view => view.classList.remove('active-view'));
 
@@ -85,14 +86,13 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Capture standard link data-targets natively
+    // Capture user click targets
     document.body.addEventListener('click', (e) => {
         const targetLink = e.target.closest('[data-target]');
         if (targetLink) {
             e.preventDefault();
             const destination = targetLink.getAttribute('data-target');
             
-            // Route Gating Rules: Force navigation back to portal logs if unauthenticated users access quote sheet view
             if (destination === 'quote-view') {
                 const user = JSON.parse(localStorage.getItem('user'));
                 if (!user || !user.isLoggedIn) {
@@ -193,13 +193,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // DISCONNECT ACTIVE SESSION FUNCTION (RESETS TO DARK THEME DEFAULT)
     function executeSessionTermination() {
         const userSession = JSON.parse(localStorage.getItem('user'));
         if (userSession) {
             userSession.isLoggedIn = false;
             localStorage.setItem('user', JSON.stringify(userSession));
         }
-        applySavedTheme();
+        
+        // REQ UPGRADE: Forces the active visual engine to use dark mode instantly upon logout
+        document.documentElement.setAttribute('data-theme', 'dark');
+        
         refreshClientLayoutState();
         navigateToSection('home-view');
     }
@@ -238,9 +242,16 @@ document.addEventListener("DOMContentLoaded", () => {
             emailInput.style.borderColor = '';
             errorHint.style.display = 'none';
 
-            accountsDb.push({ email: emailValue });
+            // Save structural preferences inside the global permanent row profile array
+            const newUserData = { 
+                email: emailValue,
+                theme: 'dark',
+                avatarData: null
+            };
+            accountsDb.push(newUserData);
             localStorage.setItem('accountsDatabase', JSON.stringify(accountsDb));
 
+            // Mark active context states
             localStorage.setItem('user', JSON.stringify({
                 email: emailValue,
                 isLoggedIn: true,
@@ -256,35 +267,49 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             const emailValue = e.target.email.value.trim().toLowerCase();
             
-            localStorage.setItem('user', JSON.stringify({
-                email: emailValue,
-                isLoggedIn: true,
-                theme: 'dark',
-                avatarData: null
-            }));
-            
             let accountsDb = JSON.parse(localStorage.getItem('accountsDatabase')) || [];
-            if (!accountsDb.some(acc => acc.email === emailValue)) {
-                accountsDb.push({ email: emailValue });
+            let existingAccount = accountsDb.find(acc => acc.email === emailValue);
+            
+            if (!existingAccount) {
+                // If it is a new email hitting the login portal directly, create their entry record matrix line
+                existingAccount = { email: emailValue, theme: 'dark', avatarData: null };
+                accountsDb.push(existingAccount);
                 localStorage.setItem('accountsDatabase', JSON.stringify(accountsDb));
             }
 
+            // REQ UPGRADE: Re-sync active context fields with their saved database preferences
+            localStorage.setItem('user', JSON.stringify({
+                email: emailValue,
+                isLoggedIn: true,
+                theme: existingAccount.theme || 'dark',
+                avatarData: existingAccount.avatarData || null
+            }));
+
             applySavedTheme();
             refreshClientLayoutState();
         });
 
-        // Theme adjustments commit instantly under-the-hood without screen banners
+        // Theme adjustments commit instantly to both global database matrix lines and individual sessions
         document.getElementById('dashboard-theme-select').addEventListener('change', (e) => {
             const currentSelectedValue = e.target.value;
             const currentUser = JSON.parse(localStorage.getItem('user')) || {};
-            currentUser.theme = currentSelectedValue;
             
+            currentUser.theme = currentSelectedValue;
             localStorage.setItem('user', JSON.stringify(currentUser));
+            
+            // Sync permanent accounts matrix profile array lines
+            let accountsDb = JSON.parse(localStorage.getItem('accountsDatabase')) || [];
+            let currentDbRow = accountsDb.find(acc => acc.email === currentUser.email);
+            if (currentDbRow) {
+                currentDbRow.theme = currentSelectedValue;
+                localStorage.setItem('accountsDatabase', JSON.stringify(accountsDb));
+            }
+            
             applySavedTheme();
             refreshClientLayoutState();
         });
 
-        // Photo loading byte streams commit instantly under-the-hood smoothly
+        // Photo loading byte streams commit instantly to both global matrix lines and individual sessions
         const avatarInputSystem = document.getElementById('avatar-file-input');
         if (avatarInputSystem) {
             avatarInputSystem.addEventListener('change', function(event) {
@@ -293,11 +318,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     const dataReader = new FileReader();
                     dataReader.onload = function(e) {
                         const base64String = e.target.result;
-                        
                         const currentUser = JSON.parse(localStorage.getItem('user')) || {};
-                        currentUser.avatarData = base64String;
                         
+                        currentUser.avatarData = base64String;
                         localStorage.setItem('user', JSON.stringify(currentUser));
+                        
+                        // Sync permanent account registry database row preferences
+                        let accountsDb = JSON.parse(localStorage.getItem('accountsDatabase')) || [];
+                        let currentDbRow = accountsDb.find(acc => acc.email === currentUser.email);
+                        if (currentDbRow) {
+                            currentDbRow.avatarData = base64String;
+                            localStorage.setItem('accountsDatabase', JSON.stringify(accountsDb));
+                        }
+                        
                         refreshClientLayoutState();
                     };
                     dataReader.readAsDataURL(imgFile);
