@@ -37,7 +37,46 @@ body {
     overflow-x: hidden;
 }
 
-/* MASTER FLEXWAY SPA FIXED HEADER */
+/* DESIGN SYSTEM VARIABLES */
+:root[data-theme="dark"] {
+    --bg-color: #0b0b0d;       /* Deep obsidian canvas background */
+    --text-color: #f3f0e9;     /* Soft ivory premium typography */
+    --accent-color: #9d162e;   /* Rich luxurious burgundy */
+    --gold-border: #e5caa7;    /* Pastel Grayish-Peach-Yellow Accent */
+    --card-bg: #121216;        /* Dark floating surface card container */
+    --border-color: #1f1f26;   /* Subtle divider boundaries */
+    --btn-primary: #9d162e;    
+    --btn-text: #f3f0e9;
+    --input-focus: #9d162e;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="light"] {
+    --bg-color: #faf9f6;       /* Premium off-white parchment background */
+    --text-color: #5a4f46;     /* Medium grayish-brown for typography text */
+    --accent-color: #eaccb2;   /* Grayish peach pastel brand styling accent */
+    --gold-border: #eaccb2;    /* Grayish peach pastel accents */
+    --card-bg: #ffffff;        /* Pure white card backgrounds */
+    --border-color: #e6dfd5;   
+    --btn-primary: #eaccb2;    /* Grayish peach pastel buttons */
+    --btn-text: #5a4f46;       /* Medium grayish-brown button text */
+    --input-focus: #eaccb2;
+    --shadow-color: rgba(90, 79, 70, 0.06);
+}
+
+/* GLOBAL STRUCTURE */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    transition: background 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION HEADER (FIXED TO SPACE OUT REMAINING INTERACTIVES CORRECTLY) */
 header {
     display: flex;
     justify-content: space-between;
@@ -50,7 +89,7 @@ header {
     z-index: 1010;
 }
 
-/* HAMBURGER NAV BUTTON RIGID LAYOUT DIMENSIONS */
+/* HAMBURGER NAV BUTTON RIGID LAYOUT */
 #menu-btn {
     display: flex;
     flex-direction: column;
@@ -61,8 +100,9 @@ header {
     border: none;
     background: transparent;
     cursor: pointer;
-    z-index: 1020; /* Fixed layer stacking hierarchy order */
+    z-index: 1020;
     position: relative;
+    flex-shrink: 0;
 }
 
 #menu-btn span {
@@ -96,7 +136,7 @@ header {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    transition: font-size 0.3s ease, letter-spacing 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     z-index: 1009;
 }
 
@@ -105,6 +145,7 @@ header {
     align-items: center;
     gap: 20px;
     z-index: 1012;
+    flex-shrink: 0;
 }
 
 /* TOP RIGHT PROFILE AVATAR DROPDOWN OVERLAYS */
@@ -184,7 +225,7 @@ header {
     color: var(--gold-border);
 }
 
-/* MOBILE DROPDOWN OVERLAY PANEL LAYOUT */
+/* OVERLAY MOBILE SYSTEM DRAWER DROPDOWN */
 #dropdown-menu {
     position: fixed;
     top: -100%; 
@@ -226,7 +267,7 @@ header {
     transform: scale(1.1);
 }
 
-/* SPA WRAPPER VIEWS SYSTEM */
+/* SPA VIEW CONTROLLER LAYER */
 .spa-view {
     display: none;
     opacity: 0;
@@ -240,7 +281,7 @@ header {
     transform: translateY(0);
 }
 
-/* ABSOLUTE CENTER CONTEXT CONTAINERS (TERMINATES LEFT HUGGING GLITCHES) */
+/* BALANCED CONTENT CENTER WRAPPERS */
 .centered-container {
     max-width: 1100px; 
     margin: 80px auto;
@@ -266,7 +307,7 @@ header {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     padding: 55px 45px;
-    border-radius: 16px; /* Squircle balanced rounded profile edges */
+    border-radius: 16px; 
     text-align: center;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.5s ease;
@@ -290,7 +331,7 @@ header {
     margin: 0;
 }
 
-/* HERO LAYER */
+/* HERO CONTAINER SETUP */
 .hero {
     max-width: 950px;
     margin: 140px auto;
@@ -337,7 +378,7 @@ header {
     max-width: 750px;
 }
 
-/* INTERACTIVE MEDIUM SQUIRCLE ACTIONS (TRANSITION POP UP 1.08 FACTOR) */
+/* MEDIUM INTERACTION BUTTON ELEMENTS */
 .btn {
     display: inline-block;
     background: var(--btn-primary);
@@ -385,7 +426,7 @@ button.danger-btn:hover {
     transform: scale(1.08);
 }
 
-/* EXTRA-WIDE INFORMATION INPUT TEXT BOX FIELDS */
+/* INFORMATION FORM FIELDS INPUT ENTRIES */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -440,7 +481,7 @@ button.danger-btn:hover {
     box-shadow: 0 0 20px rgba(157, 22, 46, 0.25);
 }
 
-/* ENVELOPE STRUCT LOG IN BOX */
+/* ENVELOPE CONFIG STRUCT ACCESSIBLE PORTAL BOXES */
 .auth-box {
     width: 100%;
     max-width: 500px; 
@@ -479,7 +520,7 @@ button.danger-btn:hover {
     font-weight: 600;
 }
 
-/* VERIFIED CENTRAL PROFILE PICTURE CRUNCH VIEW CIRCLE FRAME */
+/* PERFECT CIRCULAR CONTAINER FRAME PROFILE PICTURE VIEWS */
 .avatar-container {
     position: relative;
     width: 150px;
@@ -509,31 +550,98 @@ button.danger-btn:hover {
     line-height: 1;
 }
 
-/* DYNAMIC MEDIA QUERIES FOR COMPREHENSIVE PHONE OPTIMIZATION */
+/* ==========================================================================
+   MOBILE & SMALL SCREEN RESPONSIVENESS OVERHAUL
+   ========================================================================== */
 @media (max-width: 768px) {
     header { 
-        padding: 20px 24px; 
+        padding: 20px 24px;
+        position: relative;
     }
     
+    /* FIX: Scales layout tracking down to make sure text and buttons don't overlap */
     .logo { 
-        font-size: 1.3rem; 
-        letter-spacing: 2px;
+        font-size: 1.15rem; 
+        letter-spacing: 1px;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+        text-align: center;
     }
     
     .right-actions {
-        gap: 12px;
+        gap: 10px;
+    }
+
+    /* FIX: Mutes padding proportions so text fields take up minimal space cleanly */
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+    }
+    
+    .right-actions .btn {
+        padding: 8px 14px;
+        font-size: 0.75rem;
     }
 
     .header-avatar-btn {
-        width: 44px; 
-        height: 44px;
+        width: 40px; 
+        height: 40px;
     }
 
     .profile-sub-dropdown {
-        top: 55px;
-        min-width: 160px;
+        top: 50px;
+        min-width: 150px;
     }
 
+    .grid { 
+        grid-template-columns: 1fr; 
+        gap: 25px; 
+        margin-top: 25px;
+    }
+    
+    .centered-container {
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .card {
+        padding: 40px 24px;
+    }
+
+    .hero {
+        margin: 80px auto;
+        padding: 0 20px;
+    }
+
+    .hero h1 { 
+        font-size: 2.1rem; 
+        min-height: 110px; 
+    }
+
+    .subtext {
+        font-size: 1.1rem;
+        margin-bottom: 35px;
+    }
+
+    .auth-box {
+        padding: 40px 24px;
+        margin: 40px auto;
+    }
+
+    .auth-box h2 {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+    }
+}
+
+/* DEEP SCREEN SLENDER PHONE MEDIA ADJUSTMENTS */
+@media (max-width: 380px) {
+    .logo {
+        display: none; /* Safely drops title text to prevent crashing elements on extremely narrow views */
+    }
+}
     /* Collapses dual columns into single stack formats on phones */
     .grid { 
         grid-template-columns: 1fr; 
