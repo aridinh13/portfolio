@@ -54,7 +54,7 @@ function applySavedTheme() {
     document.documentElement.setAttribute('data-theme', targetTheme);
 }
 
-// Fire check instantly to block light-mode layout flashing
+// Fire theme validation immediately to block flash-of-unstyled light backgrounds
 applySavedTheme();
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -86,7 +86,19 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Capture user click targets
+    // --- RE-CLICK TO CLOSE HAMBURGER MENU SYSTEM ---
+    const menuBtn = document.getElementById('menu-btn');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+
+    if (menuBtn && dropdownMenu) {
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Stops event bubbling triggers
+            menuBtn.classList.toggle('active');
+            dropdownMenu.classList.toggle('active');
+        });
+    }
+
+    // Capture user click targets natively
     document.body.addEventListener('click', (e) => {
         const targetLink = e.target.closest('[data-target]');
         if (targetLink) {
@@ -113,17 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // --- RE-CLICK TO CLOSE HAMBURGER MENU SYSTEM ---
-    const menuBtn = document.getElementById('menu-btn');
-    const dropdownMenu = document.getElementById('dropdown-menu');
-
-    if (menuBtn && dropdownMenu) {
-        menuBtn.addEventListener('click', () => {
-            menuBtn.classList.toggle('active');
-            dropdownMenu.classList.toggle('active');
-        });
-    }
-
     // --- RE-RENDER HEADER AND PORTS REFRESH ACCOUNT STATES ---
     function refreshClientLayoutState() {
         const user = JSON.parse(localStorage.getItem('user'));
@@ -149,8 +150,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 `;
 
-                // Sub-dropdown interactive triggers
-                document.getElementById('header-avatar-trigger').addEventListener('click', () => {
+                // Re-bind click handlers following dynamic content injection loops
+                document.getElementById('header-avatar-trigger').addEventListener('click', (ev) => {
+                    ev.stopPropagation();
                     document.getElementById('avatar-sub-dropdown').classList.toggle('show');
                 });
 
@@ -201,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.setItem('user', JSON.stringify(userSession));
         }
         
-        // Forces the active visual layout back to default dark mode on logout
+        // Forces the active visual engine to use dark mode instantly upon logout
         document.documentElement.setAttribute('data-theme', 'dark');
         
         refreshClientLayoutState();
@@ -270,14 +272,14 @@ document.addEventListener("DOMContentLoaded", () => {
             let accountsDb = JSON.parse(localStorage.getItem('accountsDatabase')) || [];
             let existingAccount = accountsDb.find(acc => acc.email === emailValue);
             
-            // FIX: If account registry does not exist, automatically construct profile configurations rows
+            // If account registry does not exist, automatically construct profile configuration rows
             if (!existingAccount) {
                 existingAccount = { email: emailValue, theme: 'dark', avatarData: null };
                 accountsDb.push(existingAccount);
                 localStorage.setItem('accountsDatabase', JSON.stringify(accountsDb));
             }
 
-            // FIX: Pull details straight out of database array instead of replacing them with defaults
+            // Pull profile preferences straight out of permanent database storage arrays
             localStorage.setItem('user', JSON.stringify({
                 email: emailValue,
                 isLoggedIn: true,
@@ -338,6 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
+        // Dashboard card sign-out listeners anchor point setup
         document.getElementById('logout-btn').addEventListener('click', () => {
             executeSessionTermination();
         });
