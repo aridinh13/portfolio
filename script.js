@@ -54,7 +54,7 @@ function applySavedTheme() {
     document.documentElement.setAttribute('data-theme', targetTheme);
 }
 
-// Fire theme validation immediately to block flash-of-unstyled light backgrounds
+// Fire theme validation immediately to block light-mode layout flashing
 applySavedTheme();
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.setItem('user', JSON.stringify(userSession));
         }
         
-        // Forces the active visual engine to use dark mode instantly upon logout
+        // Forces the active visual layout back to default dark mode on logout
         document.documentElement.setAttribute('data-theme', 'dark');
         
         refreshClientLayoutState();
@@ -355,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- FORM SIMULATION HANDLING ---
+    // --- FORMSPREE CONTACT FORM SUBMISSION ENGINE ---
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
@@ -363,13 +363,32 @@ document.addEventListener("DOMContentLoaded", () => {
             const successBox = document.getElementById('form-success');
             const submitBtn = document.getElementById('submit-btn');
 
-            submitBtn.textContent = "Processing Brief...";
+            submitBtn.textContent = "Sending Brief...";
             submitBtn.disabled = true;
 
-            setTimeout(() => {
-                contactForm.style.display = 'none';
-                successBox.style.display = 'block';
-            }, 1200);
+            const formData = new FormData(contactForm);
+
+            try {
+                // Formspree connection active endpoint token configured below
+                const response = await fetch('https://formspree.io/f/xkoapjky', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    contactForm.style.display = 'none';
+                    successBox.style.display = 'block';
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Error, Try Again";
+                    setTimeout(() => { submitBtn.textContent = "Submit Project Brief"; }, 3000);
+                }
+            } catch (error) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Error, Try Again";
+                setTimeout(() => { submitBtn.textContent = "Submit Project Brief"; }, 3000);
+            }
         });
     }
 });
