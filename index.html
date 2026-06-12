@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ari Dinh Design | Premium Web Interface Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <button id="menu-btn" type="button" aria-label="Toggle Navigation Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="logo" style="cursor: pointer;" data-target="home-view">ARI DINH DESIGN</div>
+        <div class="right-actions">
+            <button type="button" class="btn" data-target="portal-view" style="padding: 10px 24px; font-size: 0.85rem;">🔑 Access Portal</button>
+        </div>
+    </header>
+
+    <div id="dropdown-menu">
+        <nav class="dropdown-nav">
+            <a href="#" data-target="home-view">Home</a>
+            <a href="#" data-target="services-view">Services</a>
+            <a href="#" data-target="work-view">Work</a>
+            <a href="#" data-target="quote-view">Request a Quote</a>
+            <a href="#" data-target="portal-view">Portal Settings</a>
+        </nav>
+    </div>
+
+    <main id="home-view" class="spa-view active-view">
+        <section class="hero">
+            <p class="tagline">Dedicated, reliable, and always improving.</p>
+            <h1>Crafting Digital Masterpieces For <br><span id="typing-text">&nbsp;</span></h1>
+            <p class="subtext">High-converting, mobile-responsive websites, custom Shopify setups, and advanced web apps valued at $1,500+.</p>
+            <button type="button" data-target="quote-view" class="btn">Let's Build Your Vision</button>
+        </section>
+    </main>
+
+    <main id="services-view" class="spa-view">
+        <section class="centered-container">
+            <p class="tagline">Full-Service Capabilities</p>
+            <h2 style="font-family: 'Cinzel', serif; font-size: 2.8rem; margin-top: 10px;">Engineered to Convert</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Database & Dashboard Integration</h3>
+                    <p>Advanced web apps complete with secure user log-in systems and robust data management connected directly to Supabase relational databases.</p>
+                </div>
+                <div class="card">
+                    <h3>Complex E-Commerce Systems</h3>
+                    <p>Tailored digital storefronts built on Shopify using optimized native Liquid code.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="work-view" class="spa-view">
+        <section class="centered-container">
+            <p class="tagline">Case Studies</p>
+            <h2 style="font-family: 'Cinzel', serif; font-size: 2.8rem; margin-top: 10px;">Architectural Portfolio Examples</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Advanced E-Commerce</h3>
+                    <p>Custom Shopify & Liquid setups built for premium conversion rates.</p>
+                </div>
+                <div class="card">
+                    <h3>SaaS Web App Portal</h3>
+                    <p>Complete user log-in dashboards connected to a secure Supabase database.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="quote-view" class="spa-view">
+        <section class="centered-container" style="max-width: 850px;">
+            <p class="tagline">Initiate A Project</p>
+            <h2 style="font-family: 'Cinzel', serif; font-size: 2.8rem; margin-top: 10px; margin-bottom: 30px;">Request a Quote</h2>
+            
+            <div id="form-success" style="display: none; font-family: 'Cinzel', serif; text-align: center; color: var(--gold-border); font-size: 1.3rem; font-weight: 600; padding: 25px; border: 1px dashed var(--gold-border); width: 100%; box-sizing: border-box; border-radius: 16px;">
+                ✉️ Brief Received. Thank You For Initiating Your Project Layout!
+            </div>
+
+            <form id="contact-form" style="display: flex; flex-direction: column; width: 100%;">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Describe Your Vision</label>
+                    <textarea id="vision-textarea" name="message" placeholder="What unique digital product are we scaling together? Required account verification matches pipeline specifications." required></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="btn" style="width: 100%; margin-top: 15px;">Submit Project Brief</button>
+            </form>
+        </section>
+    </main>
+
+    <main id="portal-view" class="spa-view">
+        
+        <div id="login-view" class="auth-box" style="display: none;">
+            <h2>Client Portal Access</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Secure Password</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Sign In</button>
+            </form>
+            <p class="auth-toggle-text">New to Ari Dinh Design? <span id="show-signup">Register Account</span></p>
+        </div>
+
+        <div id="signup-view" class="auth-box" style="display: none;">
+            <h2>Create Client Account</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="username" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email-input" name="email" required placeholder="name@example.com">
+                    <div class="auth-error-hint" id="signup-error-hint">This email address is already registered in our database.</div>
+                </div>
+                <div class="form-group">
+                    <label>Create Password</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Register Dashboard</button>
+            </form>
+            <p class="auth-toggle-text">Already configured? <span id="show-login">Sign In Instead</span></p>
+        </div>
+
+        <div id="dashboard-view" class="centered-container" style="display: none;">
+            <p class="tagline">Secure Client Infrastructure</p>
+            <h2 style="font-family: 'Cinzel', serif; font-size: 2.8rem; margin-top: 10px; margin-bottom: 5px;">Portal Settings</h2>
+            <p style="opacity: 0.7; font-size: 1.1rem;">Active Workspace: <span id="welcome-user" style="color: var(--gold-border); font-weight: 600;">Client</span></p>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="avatar-container">
+                        <div class="avatar-frame" id="avatar-display-icon">
+                            <span class="placeholder-icon">👤</span>
+                        </div>
+                    </div>
+                    
+                    <form id="settings-form" onsubmit="event.preventDefault();">
+                        <div class="form-group" style="margin-bottom: 30px; align-items: center;">
+                            <label style="display: block; margin: 0; width: 100%;" for="avatar-file-input" class="btn">
+                                📁 Change Photo
+                            </label>
+                            <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Appearance Theme</label>
+                            <select id="dashboard-theme-select">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3>System Status</h3>
+                        <p style="color: var(--gold-border); font-weight: bold; font-family: 'Cinzel', serif; letter-spacing: 2px; margin-top: 25px; font-size: 1rem;">
+                            ● SECURE ACCESS VERIFIED
+                        </p>
+                        <p style="font-size: 1.1rem; opacity: 0.75; margin-top: 20px; line-height: 1.7;">
+                            Your profile session is fully encrypted and authenticated. You now have complete clearance to send briefs via the project workspace tab.
+                        </p>
+                    </div>
+                    <div style="margin-top: 35px;">
+                        <button type="button" id="logout-btn" class="danger-btn" style="width: 100%;">Sign Out of Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

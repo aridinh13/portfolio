@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Ari Dinh Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="menu-btn" type="button"><span></span><span></span><span></span></button>
+        <div class="logo">ARI DINH DESIGN</div>
+    </header>
+    
+    <div id="dropdown-menu">
+        <nav class="dropdown-nav">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="work.html">Work</a>
+            <a href="contact.html">Request a Quote</a>
+            <a href="signup.html">Sign Up</a>
+        </nav>
+    </div>
+    
+    <div class="container" style="max-width: 500px;">
+        <div id="signup-success" class="status-banner" style="display: none;">Account created successfully!</div>
+        <div id="signup-error" class="status-banner-error" style="display: none;"></div>
+        
+        <form id="signup-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="reg-name" required>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="reg-user" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="reg-email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-pass" required>
+            </div>
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

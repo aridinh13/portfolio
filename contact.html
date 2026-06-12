@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiate A Project | Request a Quote</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header>
+        <button id="menu-btn" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="logo">ARI DINH DESIGN</div>
+        <div class="right-actions">
+            <a href="profile.html" class="btn" id="profile-nav-btn" style="padding: 8px 16px; font-size: 0.9rem;">🔑 Access Portal</a>
+        </div>
+    </header>
+
+    <div id="dropdown-menu">
+        <button id="close-btn" type="button">&times;</button>
+        <nav class="dropdown-nav">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="work.html">Work</a>
+            <a href="contact.html">Request a Quote</a>
+            <a href="profile.html">Portal Settings</a>
+        </nav>
+    </div>
+
+    <section style="max-width: 600px; margin: 100px auto; padding: 0 20px;">
+        <p class="tagline" style="text-align: center;">Initiate A Project</p>
+        <h2 style="text-align: center; margin-bottom: 30px; font-family: 'Cinzel', serif;">Request a Quote</h2>
+        
+        <div id="form-success" style="display: none; font-family: 'Cinzel', serif; text-align: center; color: var(--gold-border); font-size: 1.2rem; font-weight: 600; padding: 15px; border: 1px dashed var(--gold-border); margin-bottom: 25px;">
+            ✉️ Brief Received. Thank You For Initiating Your Project!
+        </div>
+        <div id="form-error" style="display: none; color: #dc3545; text-align: center; padding: 15px; border: 1px dashed #dc3545; margin-bottom: 25px;">
+            ⚠️ Submission Failed. Please check your connection.
+        </div>
+
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label>Your Name</label>
+                <input type="text" name="name" required style="background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 12px; border-radius: 4px;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label>Email Address</label>
+                <input type="email" name="email" required style="background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 12px; border-radius: 4px;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label>Describe Your Vision</label>
+                <textarea name="message" rows="5" required style="background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 12px; border-radius: 4px; resize: vertical;"></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="btn" style="width: 100%; margin-top: 10px;">Submit Project Brief</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

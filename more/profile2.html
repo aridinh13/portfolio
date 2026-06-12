@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal | Client Authentication</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header>
+        <button id="menu-btn" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="logo">ARI DINH DESIGN</div>
+        <div class="right-actions">
+            <button id="theme-toggle" type="button">🌓 Mode</button>
+            <a href="profile.html" class="btn" id="profile-nav-btn" style="padding: 6px 12px; font-size: 0.9rem;">🔑 Login</a>
+        </div>
+    </header>
+
+    <div id="dropdown-menu">
+        <button id="close-btn" type="button">&times;</button>
+        <nav class="dropdown-nav">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="work.html">Work</a>
+            <a href="contact.html">Request a Quote</a>
+            <a href="profile.html">My Dashboard</a>
+        </nav>
+    </div>
+
+    <div id="login-view" class="auth-box" style="display: none;">
+        <h2>Client Portal Access</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label>Secure Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Sign In</button>
+        </form>
+        <p class="auth-toggle-text">New to Ari Dinh Design? <span id="show-signup">Register Account</span></p>
+    </div>
+
+    <div id="signup-view" class="auth-box" style="display: none;">
+        <h2>Create Client Account</h2>
+        <form id="signup-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="username" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Register Dashboard</button>
+        </form>
+        <p class="auth-toggle-text">Already configured? <span id="show-login">Sign In Instead</span></p>
+    </div>
+
+    <div id="dashboard-view" style="display: none; max-width: 800px; margin: 100px auto; padding: 0 20px;">
+        <p class="tagline" style="text-align: center;">Active Enterprise Portal</p>
+        <h2 style="text-align: center; margin-bottom: 40px;">Welcome Back, <span id="welcome-user" style="color: var(--gold-border);">Client</span></h2>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>Project Phase Status</h3>
+                <p style="color: #aa8453; font-weight: bold;">● Design Concept Phase</p>
+                <p>We are currently establishing visual frames and design blocks for your app.</p>
+            </div>
+            <div class="card">
+                <h3>Account Information</h3>
+                <p>Your authentication portal is verified. You have access to ongoing project brief submissions.</p>
+                <button id="logout-btn" style="margin-top: 15px; color: #dc3545; border-color: #dc3545;">Terminate Session (Logout)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

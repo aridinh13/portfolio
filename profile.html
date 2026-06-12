@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal | Client Authentication & Settings</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header>
+        <button id="menu-btn" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="logo">ARI DINH DESIGN</div>
+        <div class="right-actions">
+            <a href="profile.html" class="btn" id="profile-nav-btn" style="padding: 8px 16px; font-size: 0.9rem;">🔑 Access Portal</a>
+        </div>
+    </header>
+
+    <div id="dropdown-menu">
+        <button id="close-btn" type="button">&times;</button>
+        <nav class="dropdown-nav">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="work.html">Work</a>
+            <a href="contact.html">Request a Quote</a>
+            <a href="profile.html">Portal Settings</a>
+        </nav>
+    </div>
+
+    <div id="login-view" class="auth-box" style="display: none;">
+        <h2>Client Portal Access</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label>Secure Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Sign In</button>
+        </form>
+        <p class="auth-toggle-text">New to Ari Dinh Design? <span id="show-signup">Register Account</span></p>
+    </div>
+
+    <div id="signup-view" class="auth-box" style="display: none;">
+        <h2>Create Client Account</h2>
+        <form id="signup-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="username" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Register Dashboard</button>
+        </form>
+        <p class="auth-toggle-text">Already configured? <span id="show-login">Sign In Instead</span></p>
+    </div>
+
+    <div id="dashboard-view" class="centered-container" style="display: none;">
+        <p class="tagline">Secure Client Infrastructure</p>
+        <h2 style="margin-bottom: 10px; font-family: 'Cinzel', serif; font-size: 2.5rem;">Account Profile Settings</h2>
+        <p style="margin-bottom: 40px; opacity: 0.7;">Active User Session: <span id="welcome-user" style="color: var(--gold-border); font-weight: 600;">Client</span></p>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="avatar-display" id="avatar-display-icon">👤</div>
+                <h3>Personalization Engine</h3>
+                <form id="settings-form" style="margin-top: 20px;">
+                    <div class="form-group">
+                        <label>Choose Avatar Profile Picture</label>
+                        <select id="dashboard-avatar-select">
+                            <option value="👤">👤 Classic Client</option>
+                            <option value="👨‍💻">👨‍💻 Tech Creator</option>
+                            <option value="🚀">🚀 Business Builder</option>
+                            <option value="👑">👑 Premium Executive</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Application Interface Theme</label>
+                        <select id="dashboard-theme-select">
+                            <option value="dark">Gothic Obsidian (Dark Mode Default)</option>
+                            <option value="light">Vintage Parchment (Light Mode)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Apply Custom Changes</button>
+                </form>
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3>Workspace Status Portal</h3>
+                    <p style="color: var(--gold-border); font-weight: bold; font-family: 'Cinzel', serif; letter-spacing: 1px; margin-top: 20px;">
+                        ● AUTHORIZED USER ACCESS
+                    </p>
+                    <p style="font-size: 0.95rem; opacity: 0.8; margin-top: 15px;">
+                        Your account is verified. You are now unlocked to send dynamic request profiles on the "Request a Quote" form screen.
+                    </p>
+                </div>
+                <div style="margin-top: 40px;">
+                    <button id="logout-btn" class="danger-btn" style="width: 100%;">Terminate Core Session (Logout)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

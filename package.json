@@ -1,0 +1,50 @@
+{
+  "name": "portfolio-launch",
+  "version": "1.0.0",
+  "description": "Portfolio site with signup/login and quote request server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "gulp",
+    "build": "gulp build",
+    "prod": "gulp prod",
+    "watch": "gulp watch"
+  },
+  "engines": {
+    "node": "16.x || 18.x || 20.x"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "gulp": "^4.0.2",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-uglify": "^3.0.2",
+    "gulp-rename": "^2.0.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-imagemin": "^8.0.1",
+    "gulp-notify": "^4.0.0",
+    "gulp-plumber": "^1.2.3",
+    "gulp-sourcemaps": "^3.0.0",
+    "del": "^6.1.1"
+  }
+}
+
+{
+  "dependencies": {
+    "querystring": "^0.2.1"
+  },
+  "devDependencies": {
+    "gulp": "^4.0.2",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-uglify": "^3.0.2",
+    "gulp-rename": "^2.0.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-imagemin": "^8.0.1",
+    "gulp-notify": "^4.0.0",
+    "gulp-plumber": "^1.2.3",
+    "gulp-sourcemaps": "^3.0.0",
+    "del": "^6.1.1"
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Test User",
+    "username": "testuser",
+    "email": "test@example.com",
+    "passwordHash": "008c70392e3abfbd0fa47bbc2ed96aa99bd49e159727fcba0f2e6abeb3a9d601",
+    "createdAt": "2026-06-09T11:03:46.021Z"
+  },
+  {
+    "name": "Test2",
+    "username": "test2user",
+    "email": "test2@example.com",
+    "passwordHash": "08fa299aecc0c034e037033e3b0bbfaef26b78c742f16cf88ac3194502d6c394",
+    "createdAt": "2026-06-09T15:26:23.562Z"
+  },
+  {
+    "name": "Ari Dinh",
+    "username": "javedlover123",
+    "email": "aridinh13@gmail.com",
+    "passwordHash": "3c7b9e21ec6f42832ea2f8f8428aa8b725e19e113a582f7a51ab7e3279d98281",
+    "createdAt": "2026-06-09T15:32:00.694Z"
+  },
+  {
+    "name": "Debug User",
+    "username": "debuguser",
+    "email": "debug@example.com",
+    "passwordHash": "a3ef80b78f25ef72d1c70432e05b44cde232c7d9499a44a41f59f1dde4ef2925",
+    "createdAt": "2026-06-11T04:14:09.550Z"
+  }
+]
