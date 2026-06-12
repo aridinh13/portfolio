@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.setItem('user', JSON.stringify(userSession));
         }
         
-        // REQ UPGRADE: Forces the active visual engine to use dark mode instantly upon logout
+        // Forces the active visual layout back to default dark mode on logout
         document.documentElement.setAttribute('data-theme', 'dark');
         
         refreshClientLayoutState();
@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
             emailInput.style.borderColor = '';
             errorHint.style.display = 'none';
 
-            // Save structural preferences inside the global permanent row profile array
+            // Create account registry record matrix entry line
             const newUserData = { 
                 email: emailValue,
                 theme: 'dark',
@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
             accountsDb.push(newUserData);
             localStorage.setItem('accountsDatabase', JSON.stringify(accountsDb));
 
-            // Mark active context states
+            // Setup session tokens matching user preference profile parameters
             localStorage.setItem('user', JSON.stringify({
                 email: emailValue,
                 isLoggedIn: true,
@@ -270,14 +270,14 @@ document.addEventListener("DOMContentLoaded", () => {
             let accountsDb = JSON.parse(localStorage.getItem('accountsDatabase')) || [];
             let existingAccount = accountsDb.find(acc => acc.email === emailValue);
             
+            // FIX: If account registry does not exist, automatically construct profile configurations rows
             if (!existingAccount) {
-                // If it is a new email hitting the login portal directly, create their entry record matrix line
                 existingAccount = { email: emailValue, theme: 'dark', avatarData: null };
                 accountsDb.push(existingAccount);
                 localStorage.setItem('accountsDatabase', JSON.stringify(accountsDb));
             }
 
-            // REQ UPGRADE: Re-sync active context fields with their saved database preferences
+            // FIX: Pull details straight out of database array instead of replacing them with defaults
             localStorage.setItem('user', JSON.stringify({
                 email: emailValue,
                 isLoggedIn: true,
@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
             refreshClientLayoutState();
         });
 
-        // Theme adjustments commit instantly to both global database matrix lines and individual sessions
+        // Theme adjustments commit instantly to database arrays and active session records
         document.getElementById('dashboard-theme-select').addEventListener('change', (e) => {
             const currentSelectedValue = e.target.value;
             const currentUser = JSON.parse(localStorage.getItem('user')) || {};
@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
             currentUser.theme = currentSelectedValue;
             localStorage.setItem('user', JSON.stringify(currentUser));
             
-            // Sync permanent accounts matrix profile array lines
+            // Sync preferences array line inside permanent matrix storage database
             let accountsDb = JSON.parse(localStorage.getItem('accountsDatabase')) || [];
             let currentDbRow = accountsDb.find(acc => acc.email === currentUser.email);
             if (currentDbRow) {
@@ -309,7 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
             refreshClientLayoutState();
         });
 
-        // Photo loading byte streams commit instantly to both global matrix lines and individual sessions
+        // Photo uploads commit instantly to database arrays and active session records
         const avatarInputSystem = document.getElementById('avatar-file-input');
         if (avatarInputSystem) {
             avatarInputSystem.addEventListener('change', function(event) {
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         currentUser.avatarData = base64String;
                         localStorage.setItem('user', JSON.stringify(currentUser));
                         
-                        // Sync permanent account registry database row preferences
+                        // Sync preference details inside permanent matrix storage database
                         let accountsDb = JSON.parse(localStorage.getItem('accountsDatabase')) || [];
                         let currentDbRow = accountsDb.find(acc => acc.email === currentUser.email);
                         if (currentDbRow) {
