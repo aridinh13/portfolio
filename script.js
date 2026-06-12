@@ -1,4 +1,4 @@
-// 1. TYPING ANIMATION ENGINE (PREVENTS VERTICAL LAYOUT JUMPING)
+// 1. TYPING ANIMATION (PREVENTS VERTICAL LAYOUT JUMPING)
 const words = ["E-Commerce Brands.", "Advanced Web Apps.", "Local Businesses.", "Custom Dashboards."];
 let i = 0;
 let timer;
@@ -43,7 +43,7 @@ function deletingEffect() {
     loopDeleting();
 }
 
-// Global Preference theme (Default Appearance is Dark Mode for new users)
+// Preference Engine Theme (Default Appearance is Dark Mode fallback)
 function applySavedTheme() {
     const user = JSON.parse(localStorage.getItem('user'));
     let targetTheme = 'dark'; 
@@ -59,22 +59,22 @@ applySavedTheme();
 document.addEventListener("DOMContentLoaded", () => {
     typingEffect();
 
-    // --- CLIENT SPA APP ROUTER MODULE ---
+    // --- CLIENT SPA APP ROUTER SYSTEM ---
     function navigateToSection(targetId) {
         const subDropdown = document.getElementById('avatar-sub-dropdown');
         if (subDropdown) subDropdown.classList.remove('show');
 
-        // Close out view screens
+        // Close down active view screen frames
         const views = document.querySelectorAll('.spa-view');
         views.forEach(view => view.classList.remove('active-view'));
 
-        // Render designated template block layout view
+        // Render target active screen segment
         const activeTarget = document.getElementById(targetId);
         if (activeTarget) {
             activeTarget.classList.add('active-view');
         }
 
-        // Collapse Hamburger layout components smoothly
+        // Collapse Hamburger menu tracking components smoothly
         const dropdownMenu = document.getElementById('dropdown-menu');
         const menuBtn = document.getElementById('menu-btn');
         if (dropdownMenu && dropdownMenu.classList.contains('active')) {
@@ -85,14 +85,14 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Capture standard link data-targets parameter elements natively
+    // Capture standard link data-targets natively
     document.body.addEventListener('click', (e) => {
         const targetLink = e.target.closest('[data-target]');
         if (targetLink) {
             e.preventDefault();
             const destination = targetLink.getAttribute('data-target');
             
-            // Check gating validation rules: Force login redirection for unverified quote request hits
+            // Route Gating Rules: Force navigation back to portal logs if unauthenticated users access quote sheet view
             if (destination === 'quote-view') {
                 const user = JSON.parse(localStorage.getItem('user'));
                 if (!user || !user.isLoggedIn) {
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Close header dropdown lists safely when a click is intercepted outside parameters bounds area
+    // Close header dropdown menu array elements safely when clicking outward
     document.addEventListener('click', (e) => {
         const profileMenuWrapper = document.getElementById('profile-menu-wrapper');
         const subDropdown = document.getElementById('avatar-sub-dropdown');
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // --- RE-CLICK REINFORCED HAMBURGER TOGGLE MODULE ---
+    // --- RE-CLICK TO CLOSE HAMBURGER MENU SYSTEM ---
     const menuBtn = document.getElementById('menu-btn');
     const dropdownMenu = document.getElementById('dropdown-menu');
 
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const dashboardView = document.getElementById('dashboard-view');
 
         if (user && user.isLoggedIn) {
-            const avatarHtmlSrc = user.avatarData ? `<img src="${user.avatarData}" alt="User Avatar">` : `<span class="placeholder-icon">👤</span>`;
+            const avatarHtmlSrc = user.avatarData ? `<img src="${user.avatarData}" alt="Avatar Photo">` : `<span class="placeholder-icon">👤</span>`;
             
             if (rightActionsContainer) {
                 rightActionsContainer.innerHTML = `
@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 `;
 
-                // Set dynamic listeners for header parameters
+                // Sub-dropdown interactive triggers
                 document.getElementById('header-avatar-trigger').addEventListener('click', () => {
                     document.getElementById('avatar-sub-dropdown').classList.toggle('show');
                 });
@@ -179,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
         } else {
-            // Default Fallback Layout settings for unregistered visitors
             if (rightActionsContainer) {
                 rightActionsContainer.innerHTML = `
                     <button type="button" class="btn" data-target="portal-view" style="padding: 10px 24px; font-size: 0.85rem;">🔑 Access Portal</button>
@@ -207,7 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     refreshClientLayoutState();
 
-    // --- REGISTRATION / LOGIN CONTROLLERS SUBSYSTEM ---
+    // --- REGISTRATION / LOGIN AUTH FORMS CONTROLLERS ---
     if (document.getElementById('login-view')) {
         document.getElementById('show-signup').addEventListener('click', () => {
             document.getElementById('signup-email-input').style.borderColor = '';
@@ -220,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById('login-view').style.display = 'block';
         });
 
-        // Email verification validation constraints check
+        // Email uniqueness validation submission check
         document.getElementById('signup-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const emailInput = document.getElementById('signup-email-input');
@@ -274,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
             refreshClientLayoutState();
         });
 
-        // Theme commitments applies under-the-hood instantly without alert banners
+        // Theme adjustments commit instantly under-the-hood without screen banners
         document.getElementById('dashboard-theme-select').addEventListener('change', (e) => {
             const currentSelectedValue = e.target.value;
             const currentUser = JSON.parse(localStorage.getItem('user')) || {};
@@ -285,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
             refreshClientLayoutState();
         });
 
-        // Photo loading byte stream captures commitments applies under-the-hood instantly
+        // Photo loading byte streams commit instantly under-the-hood smoothly
         const avatarInputSystem = document.getElementById('avatar-file-input');
         if (avatarInputSystem) {
             avatarInputSystem.addEventListener('change', function(event) {
@@ -306,13 +305,12 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        // Connect central logging view button hooks
         document.getElementById('logout-btn').addEventListener('click', () => {
             executeSessionTermination();
         });
     }
 
-    // --- TEXTAREA EXPANSER CALCULATION ENGINE ---
+    // --- TEXTAREA VERTICAL EXPANSION ENGINE ---
     const visionTextarea = document.getElementById('vision-textarea');
     if (visionTextarea) {
         visionTextarea.addEventListener('input', function() {
@@ -321,7 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- SUBMISSIONS SIMULATOR ENGINE ---
+    // --- FORM SIMULATION HANDLING ---
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
